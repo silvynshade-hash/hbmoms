@@ -1,0 +1,214 @@
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Birthday page container */
+.birthday-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E9 50%, #FFF0F5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating elements (hearts and sparkles) */
+.floating-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-element {
+  position: absolute;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.floating-element.heart {
+  color: #FF69B4;
+  font-size: 24px;
+}
+
+.floating-element.sparkle {
+  color: #FFC0CB;
+  font-size: 20px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+/* Top message */
+.top-message {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #FF69B4;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+  z-index: 1;
+  position: relative;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Central card */
+.birthday-card {
+  background: linear-gradient(145deg, #FFC0CB 0%, #FFB6C1 100%);
+  border: 8px solid white;
+  border-radius: 40px;
+  padding: 50px 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 
+    0 20px 60px rgba(255, 105, 180, 0.3),
+    0 10px 30px rgba(255, 192, 203, 0.4),
+    inset 0 2px 10px rgba(255, 255, 255, 0.5);
+  z-index: 1;
+  position: relative;
+  animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Card header */
+.card-header {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #FF1493;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.3);
+}
+
+/* Card content */
+.card-content {
+  margin-bottom: 30px;
+}
+
+/* Birthday message */
+.birthday-message {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Click button */
+.click-button {
+  background: linear-gradient(145deg, #FF69B4 0%, #FF1493 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 
+    0 6px 20px rgba(255, 105, 180, 0.4),
+    0 3px 10px rgba(255, 20, 147, 0.3);
+  transition: all 0.3s ease;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+}
+
+.click-button:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 8px 25px rgba(255, 105, 180, 0.5),
+    0 5px 15px rgba(255, 20, 147, 0.4);
+}
+
+.click-button:active {
+  transform: scale(0.98);
+}
+
+/* Secret message */
+.secret-message {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.secret-message p {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+  font-size: 1.3rem;
+  color: #FF1493;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .top-message {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .birthday-card {
+    padding: 40px 25px;
+    border-radius: 30px;
+  }
+
+  .card-header {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+
+  .birthday-message {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .click-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
